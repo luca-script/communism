@@ -1961,13 +1961,7 @@ final class Executor
 
     private static function loadedClassExists(string $name): bool
     {
-        foreach (array_merge(get_declared_classes(), get_declared_interfaces(), get_declared_traits()) as $declaredType) {
-            if (strcasecmp($declaredType, $name) === 0) {
-                return true;
-            }
-        }
-
-        return false;
+        return class_exists($name, false) || interface_exists($name, false) || trait_exists($name, false);
     }
 
     /** @phpstan-assert class-string $name */

@@ -196,6 +196,18 @@ describe('Zendful', function (): void {
         }
     });
 
+    it('resolves every kind of loaded type regardless of case', function (string $type): void {
+        $name = strtoupper($type);
+
+        expect(Zendful::class($name)->name())->toBe($name)
+            ->and(Zendful::class($name)->exists())->toBeTrue();
+    })->with([
+        'class' => ZendfulTypeLookupTarget::class,
+        'interface' => ZendfulTypeLookupContract::class,
+        'trait' => ZendfulTypeLookupTrait::class,
+        'enum' => ZendfulKindEnum::class,
+    ]);
+
     it('classifies user-defined functions without exposing runtime metadata', function (): void {
         expect(Zendful::function('zendfulCoverageFirst')->isUserDefined())->toBeTrue()
             ->and(Zendful::function('strlen')->isUserDefined())->toBeFalse()
@@ -924,6 +936,15 @@ describe('Zendful', function (): void {
     abstract class ZendfulAbstractTarget
     {
         abstract public function abstractMethod(): string;
+    }
+
+    interface ZendfulTypeLookupContract {}
+
+    trait ZendfulTypeLookupTrait {}
+
+    final class ZendfulTypeLookupTarget implements ZendfulTypeLookupContract
+    {
+        use ZendfulTypeLookupTrait;
     }
 
     enum ZendfulKindEnum
